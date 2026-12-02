@@ -408,7 +408,7 @@
               target="_blank"
               rel="noopener"
               data-tooltip="Furniture studio site"
-              data-tooltip-image="https://res.cloudinary.com/dn1q8h2ga/image/upload/v1784821939/pp_uthfbh.gif"
+              :data-tooltip-image="STUDIO_TOOLTIP_IMAGE"
               >proportional design ↗</a
             >.
           </p>
@@ -1019,6 +1019,11 @@
   import { motion } from 'motion-v'
   import { DESK_CATEGORIES } from '~/data/deskCategories'
   import blushWoff2 from '~/assets/type/blush.woff2'
+
+  // The studio link's tooltip GIF (~600KB), ready for the first hover.
+  const STUDIO_TOOLTIP_IMAGE =
+    'https://res.cloudinary.com/dn1q8h2ga/image/upload/v1784821939/pp_uthfbh.gif'
+  usePreloadImage(STUDIO_TOOLTIP_IMAGE)
 
   // The background photo (see the <picture> in the template). The sizes
   // are half the slot, so about 1x on 2x screens. In public/, not imported:

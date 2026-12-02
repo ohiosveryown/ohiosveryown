@@ -52,6 +52,9 @@
   const tooltipImage =
     'https://res.cloudinary.com/dn1q8h2ga/image/upload/v1783431537/ovo-3.7/misc/tqfS3mgQU28ko_xxafcw.webp'
 
+  // Ready for the first hover (it's ~170KB).
+  usePreloadImage(tooltipImage)
+
   const track = computed(() => data.value ?? null)
 
   const fileName = computed(() => {
