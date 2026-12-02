@@ -432,27 +432,41 @@
     }
 
     // A video entry: a frosted-glass frame round the player (Figma ovo v3.7
-    // 2542:2968), centred and sized to it at every width: as wide as fits
-    // (129.6rem, 1296 of 1440 in Figma) without a 16:9 player running
-    // taller than the screen (its 1.6rem of frame and 1.6rem of margin each
-    // way). fit-content and auto margins centre it on both axes.
+    // 2542:2968). Phones: at the top of the page, as far in from the top as
+    // from the sides (1.2rem, like the ask bar), its corners concentric
+    // with the page's (--sheet-radius, 4rem, less the 1.2rem). From md,
+    // centred and sized to it: as wide as fits (129.6rem, 1296 of 1440 in
+    // Figma) without a 16:9 player running taller than the screen (its
+    // 1.6rem of frame and 1.6rem of margin each way). fit-content and auto
+    // margins centre it on both axes.
     &.is-video {
-      inset: 0;
-      margin: auto;
-      width: min(
-        calc(100% - 3.2rem),
-        129.6rem,
-        calc((100svh - 3.2rem - 1.6rem) * 16 / 9 + 1.6rem)
-      );
+      top: 1.2rem;
+      right: 1.2rem;
+      bottom: auto;
+      left: 1.2rem;
+      margin: 0;
+      width: auto;
       height: fit-content;
-      max-height: calc(100% - 3.2rem);
+      max-height: calc(100% - 2.4rem);
       border-color: rgba(255, 255, 255, 0.3);
-      border-radius: 1.5rem;
+      border-radius: 2.8rem;
       background: rgba(255, 255, 255, 0.12);
       box-shadow:
         0 0.9rem 2.9rem 0 rgba(0, 0, 0, 0.09),
         0 0.113rem 0.363rem 0 rgba(0, 0, 0, 0.05);
       aspect-ratio: auto;
+
+      @include breakpoint(md) {
+        inset: 0;
+        margin: auto;
+        width: min(
+          calc(100% - 3.2rem),
+          129.6rem,
+          calc((100svh - 3.2rem - 1.6rem) * 16 / 9 + 1.6rem)
+        );
+        max-height: calc(100% - 3.2rem);
+        border-radius: 1.5rem;
+      }
     }
 
     &.is-resized {
@@ -530,13 +544,18 @@
     white-space: nowrap;
   }
 
-  // Corners concentric with the frame's (1.5rem, 0.8rem in).
+  // Corners concentric with the frame's, 0.8rem in (2.8rem on phones,
+  // 1.5rem from md).
   .desk-dialog__video {
     display: block;
     width: 100%;
-    border-radius: 0.7rem;
+    border-radius: 2rem;
     background: #000;
     aspect-ratio: 16 / 9;
+
+    @include breakpoint(md) {
+      border-radius: 0.7rem;
+    }
   }
 
   .desk-dialog__resize {
