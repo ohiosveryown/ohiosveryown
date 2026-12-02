@@ -1020,9 +1020,10 @@
   import { DESK_CATEGORIES } from '~/data/deskCategories'
   import blushWoff2 from '~/assets/type/blush.woff2'
 
-  // The studio link's tooltip GIF (~600KB), ready for the first hover.
+  // The studio link's tooltip animation, ready for the first hover: the
+  // GIF as an animated WebP from Cloudinary (~200KB, not ~600KB).
   const STUDIO_TOOLTIP_IMAGE =
-    'https://res.cloudinary.com/dn1q8h2ga/image/upload/v1784821939/pp_uthfbh.gif'
+    'https://res.cloudinary.com/dn1q8h2ga/image/upload/f_webp,q_auto/v1784821939/pp_uthfbh.gif'
   usePreloadImage(STUDIO_TOOLTIP_IMAGE)
 
   // The background photo (see the <picture> in the template). The sizes
