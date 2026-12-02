@@ -105,7 +105,7 @@ export default defineNuxtConfig({
     // Mallow's chat (server/api/ask.post.ts). The key is read from
     // OPENAI_API_KEY too.
     openaiApiKey: '',
-    openaiModel: 'gpt-6.1-sol',
+    openaiModel: 'gpt-6.2-sol',
     // Its lowest; a little thinking makes for a livelier reply. ('none'
     // works on models that allow it, like gpt-6-luna.)
     openaiReasoningEffort: 'low',
