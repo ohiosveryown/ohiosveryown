@@ -1093,10 +1093,18 @@
 
   // No picture to sit beside, so even all round, as tall as the Mallow
   // button.
+  // White, with dark words, where the Mallow button is dark.
   .desk-dialog__visit {
     gap: 0.6rem;
     padding: 1.1rem 1.8rem;
+    color: #111;
+    background: #fff;
     text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: #e8e8e8;
+    }
   }
 
   .desk-dialog__visit-arrow {
