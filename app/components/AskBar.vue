@@ -1790,8 +1790,12 @@
       .replace(/^\/?(?:work\/)?/, '')
       .replace(/\/$/, '')
       .toLowerCase()
+    // Case and all: a slug can have capitals (Square-branding-…), and
+    // Mallow doesn't always keep them.
     return caseStudies.value.find(
-      (study) => study.slug === name || study.label.toLowerCase() === name,
+      (study) =>
+        study.slug.toLowerCase() === name ||
+        study.label.toLowerCase() === name,
     )?.slug
   }
   // Paragraphs of text and links. While typing (keepBreaks), the breaks
