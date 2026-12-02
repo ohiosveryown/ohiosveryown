@@ -38,7 +38,7 @@
       tabindex="-1"
       aria-modal="true"
       :aria-labelledby="`${study.slug}-title`"
-      :style="[shellStyle, pullStyle]"
+      :style="shellStyle"
       :variants="variants"
       initial="hidden"
       :animate="phase"
@@ -1688,7 +1688,7 @@
       return
     }
     dialog = instance.$el as HTMLElement
-    pull.value = 0
+    pull = 0
     pulledAway = false
     from = invert()
     phase.value = 'visible'
@@ -1708,16 +1708,16 @@
 
   // The grabber (phones): the panel follows the finger down (CSS
   // translate, as motion owns the transform), and let go far enough or
-  // fast enough, it closes; otherwise it springs back.
-  const pull = ref(0)
+  // fast enough, it closes; otherwise it springs back. The translate is
+  // set on that panel itself, not through a shared style: a post pulled
+  // away keeps it while it leaves, and the next one opens without it (it
+  // used to open from where the last was let go).
+  let pull = 0
   const pulling = ref(false)
   let pulledAway = false
   let pullStartY = 0
   let pullSample = { y: 0, t: 0 }
   let pullVelocity = 0
-  const pullStyle = computed(() =>
-    pull.value ? { translate: `0 ${pull.value}px` } : undefined,
-  )
 
   function onPullDown(event: PointerEvent) {
     ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
@@ -1730,7 +1730,8 @@
   function onPullMove(event: PointerEvent) {
     if (!pulling.value) return
     // Down only: pulling up leaves the panel where it is.
-    pull.value = Math.max(0, event.clientY - pullStartY)
+    pull = Math.max(0, event.clientY - pullStartY)
+    if (dialog) dialog.style.translate = `0 ${pull}px`
     const dt = event.timeStamp - pullSample.t
     if (dt > 0) pullVelocity = (event.clientY - pullSample.y) / dt
     pullSample = { y: event.clientY, t: event.timeStamp }
@@ -1742,13 +1743,14 @@
     const panelHeight = dialog?.offsetHeight ?? window.innerHeight
     // A quarter of the way down, or a flick (px per ms).
     if (
-      pull.value > panelHeight * 0.25 ||
-      (pull.value > 24 && pullVelocity > 0.5)
+      pull > panelHeight * 0.25 ||
+      (pull > 24 && pullVelocity > 0.5)
     ) {
       pulledAway = true
       emit('close')
     } else {
-      pull.value = 0
+      pull = 0
+      if (dialog) dialog.style.translate = ''
     }
   }
 
