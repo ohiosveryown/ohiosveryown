@@ -25,16 +25,19 @@
     () => study.value?.intro ?? study.value?.tooltip?.text,
   )
   // A card made for a post's link preview, in public/og (1200 × 630 JPEG,
-  // named by its slug), where there is one.
-  const PREVIEW_CARDS: Record<string, string> = {
-    'appendages-of-the-machine':
-      '“ai, craft & communism” in white script over a grainy blue sky, with Mallow as a cloud behind the words and a cursor at the end.',
+  // named by its slug), where there is one. Bump `v` when the card's
+  // image changes, so LinkedIn and others fetch it again.
+  const PREVIEW_CARDS: Record<string, { alt: string; v: number }> = {
+    'appendages-of-the-machine': {
+      alt: '“ai, craft & communism” in white script over a grainy blue sky, with Mallow as a cloud behind the words and a cursor at the end.',
+      v: 2,
+    },
   }
   const card = computed(() => {
     const slug = study.value?.slug
-    const alt = slug ? PREVIEW_CARDS[slug] : undefined
-    return slug && alt
-      ? { src: `https://ohiosveryown.co/og/${slug}.jpg`, alt }
+    const entry = slug ? PREVIEW_CARDS[slug] : undefined
+    return slug && entry
+      ? { src: `https://ohiosveryown.co/og/${slug}.jpg?v=${entry.v}`, alt: entry.alt }
       : undefined
   })
   // Otherwise its cover as the preview image (see craft-images' OG),
