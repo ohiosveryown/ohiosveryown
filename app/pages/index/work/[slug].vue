@@ -24,11 +24,26 @@
   const description = computed(
     () => study.value?.intro ?? study.value?.tooltip?.text,
   )
-  // Its cover as the preview image (see craft-images' OG), described by its
-  // caption; without one, the site's Mallow card (nuxt.config).
-  const image = computed(() => study.value?.hero?.og)
+  // A card made for a post's link preview, in public/og (1200 × 630 JPEG,
+  // named by its slug), where there is one.
+  const PREVIEW_CARDS: Record<string, string> = {
+    'appendages-of-the-machine':
+      '“ai, craft & communism” in white script over a blue sky, with Mallow as a cloud behind the words and a cursor at the end.',
+  }
+  const card = computed(() => {
+    const slug = study.value?.slug
+    const alt = slug ? PREVIEW_CARDS[slug] : undefined
+    return slug && alt
+      ? { src: `https://ohiosveryown.co/og/${slug}.jpg`, alt }
+      : undefined
+  })
+  // Otherwise its cover as the preview image (see craft-images' OG),
+  // described by its caption; without one, the site's Mallow card
+  // (nuxt.config).
+  const image = computed(() => card.value?.src ?? study.value?.hero?.og)
   const imageAlt = computed(
     () =>
+      card.value?.alt ||
       study.value?.hero?.caption?.replace(/<[^>]*>/g, '') ||
       study.value?.hero?.alt ||
       study.value?.title,
