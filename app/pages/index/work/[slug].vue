@@ -28,7 +28,7 @@
   // named by its slug), where there is one.
   const PREVIEW_CARDS: Record<string, string> = {
     'appendages-of-the-machine':
-      '“ai, craft & communism” in white script over a blue sky, with Mallow as a cloud behind the words and a cursor at the end.',
+      '“ai, craft & communism” in white script over a grainy blue sky, with Mallow as a cloud behind the words and a cursor at the end.',
   }
   const card = computed(() => {
     const slug = study.value?.slug
